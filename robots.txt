@@ -1,2 +1,13 @@
+# The archive stays out of search. The link-preview robots of chat apps may
+# read it, so a shared link still shows its card.
+User-agent: Slackbot-LinkExpanding
+User-agent: Twitterbot
+User-agent: facebookexternalhit
+User-agent: LinkedInBot
+User-agent: Discordbot
+User-agent: TelegramBot
+User-agent: WhatsApp
+Allow: /
+
 User-agent: *
 Disallow: /
