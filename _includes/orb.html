@@ -1,0 +1,10 @@
+{% comment %}Kevin's feedback orb, in his own browser alone (his Gabby site leaves this cookie there): a tap on anything
+sends Gabby a note about it. Nobody else loads a thing. The orb is khglynn/gabby's, pages/worker/src/mark-up.js.{% endcomment %}
+<script>
+  if (/(?:^|; )gs-me=1(?:;|$)/.test(document.cookie)) {
+    const orb = document.createElement('script');
+    orb.src = 'https://gabby.kevinhg.com/api/mark.js';
+    orb.dataset.app = 'ffc';
+    document.head.append(orb);
+  }
+</script>
