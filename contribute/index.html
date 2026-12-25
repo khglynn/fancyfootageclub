@@ -58,7 +58,7 @@ loop: thankyou
 		<section class="cta">
 			<p class="cta--sentence">
 				Follow us on Twitter for updates and announcements:
-				<a href="http://twitter.com/fancyfootage" class="huge" target="_blank">
+				<a href="https://twitter.com/fancyfootage" class="huge" target="_blank">
 					@fancyfootage
 				</a>
 			</p>
@@ -101,15 +101,15 @@ loop: thankyou
 					</label>
 					<div class="form__input">
 						<input name="WEBSITE" id="WEBSITE" type="url" placeholder="https://ffc.kevinhg.com/">
-						<i class="fa fa-globe form__in-label"></i>
+						{% include icon.html name="globe" class="form__in-label" %}
 					</div>
 					<div class="form__input">
 						<input name="INSTA" id="INSTAGRAM" placeholder="@fancyfootageclub">
-						<i class="fa fa-instagram form__in-label"></i>
+						{% include icon.html name="instagram" class="form__in-label" %}
 					</div>
 					<div class="form__input">	
 						<input name="TWITTER" id="TWITTER" placeholder="@FancyFootage">
-						<i class="fa fa-twitter form__in-label"></i>
+						{% include icon.html name="twitter" class="form__in-label" %}
 					</div>
 				</p>
 				<p>
@@ -130,7 +130,7 @@ loop: thankyou
 		</div>
 
 		<a class="popup__exit">
-			<i class="fa fa-times"></i> 
+			{% include icon.html name="times" %}<span class="hidden-label">Close</span> 
 		</a>
 	</div>
 	{% include components/footer-full.html %}
