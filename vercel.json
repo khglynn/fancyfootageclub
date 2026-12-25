@@ -6,7 +6,7 @@
   "outputDirectory": "_site",
   "rewrites": [
     {
-      "source": "/library/2015/03/usflag/",
+      "source": "/library/2015/03/usflag{/}?",
       "destination": "/library/2015/03/USflag/index.html"
     }
   ],
