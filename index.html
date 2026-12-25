@@ -2,6 +2,7 @@
 layout: default
 title: "Cinema-quality footage for creative projects of every size - Welcome"
 loop: home
+script: loops
 
 announcement: true
 ---
@@ -23,39 +24,20 @@ announcement: true
 					{{ month | capitalize }}'s Free Collection
 				</h2>
 				<ul class="collection__container">
-					{% for post in site.categories[month] %}
-						{% capture filename %}{{ post.date | date: "%Y-%m-%d" }}-{{ post.loop }}{% endcapture %}
-						{% if post.url %}
-							{% if post.is_ad != true %}
-							<li class="collection__item">
-								<a href="{{ post.url }}" target="_blank">
-				  					<img src="{{ site.asseturl }}img/{{ filename }}-small.jpg">
-				  					<p>by {{ site.data.contributors[post.contributor].name }}</p>
-				 				</a>
-							</li>
-							{% else %}
-							<li class="collection__item ad">
-								<a href="{{ post.ad_url | default: post.url }}" target="_blank">
-				  					<img src="{{ site.asseturl }}img/{{ filename }}-small.jpg">
-				  					<p>by {{ site.data.sponsors[post.sponsor].name }}</p>
-				 				</a>
-							</li>
-							{% endif %}
-						{% endif %}
+					{% for post in site.posts %}
+						{% if forloop.index > 6 %}{% assign hidden = true %}{% else %}{% assign hidden = false %}{% endif %}
+						{% include components/loop-tile.html post=post hidden=hidden %}
 					{% endfor %}
 			   	</ul>
 			   	<button class="button-muted button-center" id="load-more-btn">
 			   		Show More Loops
-			   	</button>			
+			   	</button>
+			   	<p class="center-text hushed">
+			   		<a href="/library/">Browse the library</a>
+			   	</p>
 			</div>
 			<div class="bottom-curve bg-dark"></div>
 		</section>
-		<!--<section class="form-container">
-			<h2>Tired of downloading loops one by one?</h2>
-			<p>
-				Join our newsletter for a convenient way to download next month's collection. 
-			</p>
-		</section>-->
 	</article>
 </main>
 

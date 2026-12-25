@@ -1,0 +1,43 @@
+---
+layout: default
+title: "All our footage in one place - Library"
+loop: home
+
+announcement: true
+---
+{% assign months = "December,November,October,September,August,July,June,May,April,March,February,January" | split: "," %}
+<main>
+	<article>
+		<header class="headline headline--small">
+			<div class="headline__text v-center">
+				<h1>
+					The Library
+				</h1>
+				<h3>
+					All our footage in one place
+				</h3>
+			</div>
+		</header>
+		<section class="collection" id="library">
+			<div class="top-curve bg-dark"></div>
+			<div class="collection__main bg-dark">
+				<ul class="menu menu--months">
+					{% for month in months %}
+					<li class="menu__item"><a href="#{{ month | downcase }}">{{ month }}</a></li>
+					{% endfor %}
+				</ul>
+				{% for month in months %}
+				<h2 id="{{ month | downcase }}">
+					{{ month }}
+				</h2>
+				<ul class="collection__container">
+					{% for post in site.categories[month] %}
+						{% include components/loop-tile.html post=post hidden=false %}
+					{% endfor %}
+			   	</ul>
+				{% endfor %}
+			</div>
+			<div class="bottom-curve bg-dark"></div>
+		</section>
+	</article>
+</main>
