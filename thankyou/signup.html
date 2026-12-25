@@ -2,18 +2,17 @@
 # Front matter only so Liquid fills in site.asseturl.
 ---
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
 	<meta charset="utf-8">
-	<meta name="viewport" content="width=device-width">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
 
  	<title>Thanks for joining the club! - Fancy Footage Club</title>
 
  	<link rel="stylesheet" href="/css/style.css"/>
 
- 	<script src="//use.typekit.net/vzk4zqq.js"></script>
-	<script>try{Typekit.load();}catch(e){}</script>
+ 	{% include typekit.html %}
 
 	{% include favicons.html %}
 	{% include orb.html %}

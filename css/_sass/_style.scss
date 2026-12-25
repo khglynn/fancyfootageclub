@@ -446,6 +446,17 @@ header{
 		margin-right: 0;
 	}
 
+.menu--months{
+	background: none;
+	padding-bottom: 3em;
+	line-height: 2em;
+}
+	.menu--months > .menu__item,
+	.menu--months > .menu__item:first-child,
+	.menu--months > .menu__item:last-child{
+		margin: 0 .75em;
+	}
+
 .menu__item a{
 	color: inherit;
 	display: block;
@@ -507,6 +518,15 @@ header{
     text-align: left;
     margin: 0;
     margin-bottom: 2.5rem;
+}
+
+.collection__item[hidden]{
+	display: none;
+}
+
+.collection__item img{
+	height: auto;
+	background: #343842;
 }
 
 .collection__item p{
@@ -1120,9 +1140,6 @@ input{
 	font-family: "proxima-nova",sans-serif;
 	-webkit-font-smoothing: antialiased;
 }
-	input:focus {
-		outline: 0;
-	}
 
 input.invalid{
 	box-shadow: 0px 0px 20px red;
@@ -1210,7 +1227,6 @@ input[type="submit"],
 	color: #343842;
 	opacity: 1;
 	border: 0;
-	outline: none;
 	border-radius: 100px;
 	box-sizing: border-box;
 	display: inline-block;
@@ -1329,6 +1345,7 @@ input[type="submit"],
 }
 
 	.popup--hidden{
+		visibility: hidden;
 		transform: translateY(-110%);
 	}
 
@@ -1367,6 +1384,9 @@ input[type="submit"],
 
 .popup__exit{
 	display: block;
+	background: none;
+	color: inherit;
+	line-height: 1;
 	text-align: center;
 	padding: 1rem;
 	font-size: 2rem;
@@ -1471,7 +1491,7 @@ img{
 	}
 
 	.no-wrap{
-		white-space: wrap;
+		white-space: normal;
 	}
 }
 
@@ -1688,6 +1708,7 @@ img{
 	}
 
 .preview__loop{
+	position: relative;
 	width: 90%;
 	margin-left: auto;
 	margin-right: auto;
@@ -1701,8 +1722,7 @@ img{
 	}
 
 	@media screen and (min-width: 600px){
-		.no-touch .preview__loop{
-			order: 3;
+		.preview__loop{
 			position: fixed;
 			top: 0; bottom: 0; left: 0; right: 0;
 			width: 100%;
@@ -1747,6 +1767,29 @@ img{
 			object-fit: cover;
 		}
 	}
+
+.preview__play{
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: 6rem;
+	margin: 0;
+	padding: 0;
+	background: none;
+	transform: translate(-50%, -50%);
+	filter: drop-shadow(0 2px 5px rgba(0, 0, 0, .4));
+}
+	.preview__play:not(.button-disabled):hover{
+		background: none;
+	}
+
+	.preview__play .key{
+		display: block;
+		width: 100%;
+	}
+		.preview__play .key__box{
+			opacity: 1;
+		}
 
 .preview__loop .loading-bar[value]{
 	display: block;
@@ -1804,7 +1847,7 @@ progress[value]::-moz-progress-bar{
 			width: 15%;
 			opacity: .25;
 			transition: opacity .3s ease;
-			z-index: -5;
+			z-index: 1;
 		}
 
 		.preview__nav .prev:hover,
@@ -1859,6 +1902,31 @@ progress[value]::-moz-progress-bar{
 	margin: auto;
 }
 
+/* One key, drawn pointing right. */
+.key--left{
+	transform: scaleX(-1);
+}
+
+.key--down{
+	display: none;
+	transform: rotate(90deg);
+}
+	/* Down downloads. The button says so where there's a keyboard to press it on. */
+	@media screen and (min-width: 600px) and (hover: hover){
+		.key--down{
+			display: inline-block;
+			width: 1.4em;
+			margin: -.3em 0 -.35em .25em;
+			fill: currentColor;
+			opacity: .5;
+			transition: opacity .2s ease;
+		}
+			.preview__download a:hover .key--down,
+			.preview__download a:hover .key__box{
+				opacity: 1;
+			}
+	}
+
 .key__box{
 	opacity: 0;
 	transition: opacity .2s ease;
@@ -1895,17 +1963,11 @@ progress[value]::-moz-progress-bar{
 	}
 
 	/* On touch screens only the sponsors' 2015 links stay hidden. */
-	.touch .preview__download--ad .button{
-		display: none;
+	@media (hover: none){
+		.preview__download--ad .button{
+			display: none;
+		}
 	}
-
-.preview footer{
-	order: 6;
-}
-
-.no-touch .preview footer{
-	display: none;
-}
 
 .contribute__main .container{
 	padding: 1rem 0;
@@ -1958,3 +2020,35 @@ progress[value]::-moz-progress-bar{
 	height: 1.5em;;
 }
 
+/* The five little icons (_includes/icon.html) stand where the icon font's letters did. */
+.fa{
+	display: inline-block;
+	height: 1em;
+	fill: currentColor;
+	vertical-align: -.143em;
+	overflow: visible;
+}
+
+.hidden-label{
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+/* The upload form, kept as it was and switched off. */
+.form__closed{
+	border: 0;
+	padding: 0;
+	margin: 0;
+	max-width: none;
+	opacity: .5;
+}
+
+/* A ring for anyone finding their way by keyboard. */
+:focus-visible{
+	outline: 3px solid #92a3db;
+	outline-offset: 3px;
+}
