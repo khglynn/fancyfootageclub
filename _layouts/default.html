@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
   {% include head.html %}
   <body>
   	{% if page.type != 'preview' %}
@@ -11,6 +11,7 @@
     {% if page.type != 'preview' %}
       {% include components/footer-full.html %}
     {% endif %}
+
+    {% assign script = page.script | default: layout.script %}{% if script %}<script src="/js/{{ script }}.js"></script>{% endif %}
   </body>
-  {% include scripts/main.html %}
 </html>

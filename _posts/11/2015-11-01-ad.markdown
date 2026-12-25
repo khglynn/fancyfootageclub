@@ -3,6 +3,7 @@ layout: post
 type: preview
 
 loop: ad
+clip: 2015-09-01-ad   # the same sponsor picture; November's video file is another sponsor's
 sponsor: 003
 title: "Sponsor a Collection!"
 description: "Get in front of highly engaged designers, developers, filmmakers, and marketers from around the world."

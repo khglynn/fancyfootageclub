@@ -6,7 +6,7 @@ loop: ad
 sponsor: 002
 title: "Free Design Checklist"
 description: "Every startup needs design. Make sure you don't forget what's important."
-category: July
+category: January
 
 is_ad: true
 ---

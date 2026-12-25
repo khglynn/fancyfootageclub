@@ -7,9 +7,9 @@ baseurl: ""
 # from the original S3 bucket `fancyfootageclips` (loops/... and website/...).
 dlurl: "https://media.ffc.kevinhg.com/loops/"
 asseturl: "https://media.ffc.kevinhg.com/website/"
-url: "" 
+url: "https://ffc.kevinhg.com"
 
-exclude: ['css/src', 'package.json', '/node_modules', 'gruntfile.js', 'npm-debug.log', 'README.md', 'vercel.json']
+exclude: ['Gemfile', 'Gemfile.lock', 'README.md', 'vercel.json', 'vendor']
 
 defaults:
   -
@@ -21,4 +21,6 @@ defaults:
 
 # Build settings
 markdown: kramdown
-sass_dir: css/_sass
+sass:
+  sass_dir: css/_sass
+  style: compressed

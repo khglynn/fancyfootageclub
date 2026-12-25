@@ -2,6 +2,8 @@
 layout: default
 title: "Learn more about our team, mission, and the project - About"
 loop: home
+
+announcement: true
 ---
 
 <main>
@@ -47,31 +49,20 @@ loop: home
 				<h2>The Team</h2>
 				<div class="team-member">
 					<div class="team-member__avatar">
-						<img src="/assets/img/animated/about-andrew.gif">
+						<video src="/assets/vid/about-andrew.mp4" poster="/assets/img/about-andrew.jpg" role="img" aria-label="Andrew" width="256" height="256" autoplay muted loop playsinline></video>
 					</div>
 					<h3>Andrew Nater</h3>
 					<p>Co-founder, Designer, Developer</p>
-					<a href="">
-						<i class="fa fa-twitter"></i>
-					</a>
-					<a href="">
-						<i class="fa fa-instagram"></i>
-					</a>
 				</div>
 				<div class="team-member">
 					<div class="team-member__avatar">
-						<img src="/assets/img/animated/about-kevin.gif">
+						<video src="/assets/vid/about-kevin.mp4" poster="/assets/img/about-kevin.jpg" role="img" aria-label="Kevin" width="256" height="256" autoplay muted loop playsinline></video>
 					</div>
 					<h3>Kevin Halladay-Glynn</h3>
 					<p>Co-founder, Designer, Producer</p>
-					<a href="">
-						<i class="fa fa-twitter"></i>
-					</a>
-					<a href="">
-						<i class="fa fa-instagram"></i>
-					</a>
 				</div>
 			</div>
 		</section>
 	</article>
 </main>
+{% include backdrop.html videos=".team-member__avatar video" %}

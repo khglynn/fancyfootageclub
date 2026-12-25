@@ -1,6 +1,7 @@
 ---
 layout: default
 type: contributor
+script: contribute
 title: "Upload Footage. Get Paid. Get Promoted."
 loop: thankyou
 
@@ -8,7 +9,8 @@ month: January
 theme: Celebration
 theme-ex: "🎉 🙌 🍻"
 deadline: "December 31, 2015"
-loop: thankyou
+
+announcement: true
 ---
 
 <main>
@@ -43,11 +45,11 @@ loop: thankyou
 						We’ve been around for one year! So, we felt it was only appropriate to make our first open submission theme <em>celebration</em>. We’re hoping to highlight the excitement, joy, and endless possibility of a new year. Bring your camera to a bumpin’ party or dive into a dusty hard drive for that perfect shot. Can’t wait to see what you come up with! 
 					</p>
 					<div class="center-text">	
-						<button class="button button-primary" id="formTrigger">
+						<button class="button button-primary" id="formTrigger" type="button">
 							Submit Your {{page.theme}} Footage!
 						</button>
 						<p class="hushed">
-							<a href="/help#quality">What does great footage look like?</a>
+							<a href="/help/#quality">What does great footage look like?</a>
 						</p>
 					</div>
 				</div>
@@ -58,7 +60,7 @@ loop: thankyou
 		<section class="cta">
 			<p class="cta--sentence">
 				Follow us on Twitter for updates and announcements:
-				<a href="http://twitter.com/fancyfootage" class="huge" target="_blank">
+				<a href="https://twitter.com/fancyfootage" class="huge" target="_blank">
 					@fancyfootage
 				</a>
 			</p>
@@ -66,7 +68,7 @@ loop: thankyou
 	</article>
 </main>
 
-<section class="popup popup--long popup--hidden">
+<section class="popup popup--long popup--hidden" role="dialog" aria-modal="true" aria-label="Upload your footage">
 	<header class="popup__header">
 		<h1 class="logo">
 			<a href="/">
@@ -81,12 +83,16 @@ loop: thankyou
 				<img alt="Footage submission requirements" src="{{ site.asseturl }}img/requirements.png">
 			</p>
 			<p class="center-text">
-				After submitting this form, we’ll send you to Dropbox to upload your footage. You do not need a Dropbox account in order to submit. <a href="/help#contributor">Any questions?</a>
+				<strong>That's a wrap!</strong> We stopped taking submissions after our last collection. Thanks to every artist who shared their work with us.
+			</p>
+			<p class="center-text">
+				After submitting this form, we’ll send you to Dropbox to upload your footage. You do not need a Dropbox account in order to submit. <a href="/help/#contributors">Any questions?</a>
 			</p>
 		</div>
 
 		<div>
-			<form class="form--wide" action="" method="post" id="footage-submit-form" name="footage-submit-form">
+			<form class="form--wide" id="footage-submit-form" name="footage-submit-form" onsubmit="return false">
+				<fieldset class="form__closed" disabled>
 				<p>
 					<label for="NAME">Artist Name *</label>
 					<input name="NAME" id="NAME" type="text" placeholder="Fancy Footage Club" required>
@@ -96,30 +102,29 @@ loop: thankyou
 					<input name="EMAIL" id="EMAIL" type="email" placeholder="ffc@trimm.co" required>
 				</p>
 				<p>
-					<label for="sites">
+					<label for="WEBSITE">
 						Share your website, Instagram, and Twitter to help visitors learn more about you.
 					</label>
 					<div class="form__input">
 						<input name="WEBSITE" id="WEBSITE" type="url" placeholder="https://ffc.kevinhg.com/">
-						<i class="fa fa-globe form__in-label"></i>
+						{% include icon.html name="globe" class="form__in-label" %}
 					</div>
 					<div class="form__input">
 						<input name="INSTA" id="INSTAGRAM" placeholder="@fancyfootageclub">
-						<i class="fa fa-instagram form__in-label"></i>
+						{% include icon.html name="instagram" class="form__in-label" %}
 					</div>
 					<div class="form__input">	
 						<input name="TWITTER" id="TWITTER" placeholder="@FancyFootage">
-						<i class="fa fa-twitter form__in-label"></i>
+						{% include icon.html name="twitter" class="form__in-label" %}
 					</div>
 				</p>
 				<p>
 					<input type="checkbox" name="NEWSLETTER" value="Include Me" checked> Add me to the Fancy Footage Club newsletter
 				</p>
-				<input type="hidden" name="_next" value="https://www.dropbox.com/request/b66Tu0zvoDe3WpveqyvI"/>
-				<input type="text" name="_gotcha" style="display:none" />
 				<div class="clear">
-					<input type="submit" value="Submit & Proceed to Dropbox" name="subscribe" id="mc-embedded-subscribe" class="button" disabled>
+					<input type="submit" value="That's a Wrap!" name="subscribe" id="mc-embedded-subscribe" class="button" disabled>
 				</div>
+				</fieldset>
 			</form>
 			<div class="hushed">
 				<p class="center-text">
@@ -129,9 +134,9 @@ loop: thankyou
 			</div>
 		</div>
 
-		<a class="popup__exit">
-			<i class="fa fa-times"></i> 
-		</a>
+		<button class="popup__exit" type="button">
+			{% include icon.html name="times" %}<span class="hidden-label">Close</span>
+		</button>
 	</div>
 	{% include components/footer-full.html %}
 </section>

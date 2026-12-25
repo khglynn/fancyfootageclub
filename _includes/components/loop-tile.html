@@ -1,0 +1,16 @@
+{%- comment -%} One loop in a grid. post: which one. hidden: true keeps it back until "Show More Loops" gets there. {%- endcomment -%}
+{%- assign post = include.post -%}
+{%- capture filename -%}{{ post.date | date: "%Y-%m-%d" }}-{{ post.loop }}{%- endcapture -%}
+{%- if post.is_ad -%}
+	{%- assign by = site.data.sponsors[post.sponsor].name -%}
+	{%- assign href = post.ad_url | default: post.url -%}
+{%- else -%}
+	{%- assign by = site.data.contributors[post.contributor].name -%}
+	{%- assign href = post.url -%}
+{%- endif -%}
+<li class="collection__item{% if post.is_ad %} ad{% endif %}"{% if include.hidden %} hidden{% endif %}>
+	<a href="{{ href }}"{% if post.is_ad and post.ad_url %} target="_blank" rel="noopener"{% endif %}>
+		<img src="/assets/img/small/{{ filename }}.jpg" alt="{% if post.is_ad %}{{ post.title | escape }}{% else %}{{ post.loop | capitalize }}{% endif %}" width="720" height="405" loading="lazy">
+		<p>by {{ by }}</p>
+	</a>
+</li>

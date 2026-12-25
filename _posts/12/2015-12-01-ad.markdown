@@ -3,6 +3,7 @@ layout: post
 type: preview
 
 loop: ad
+clip: 2015-10-01-ad   # the same sponsor picture; December's own video was never uploaded
 sponsor: 001
 title: "Fonts, Graphics, Themes, and More"
 description: "A platform for handcrafted, mousemade design content from independent creatives around the world."
