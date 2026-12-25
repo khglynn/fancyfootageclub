@@ -65,3 +65,9 @@ video{
     object-fit: cover;
   }
 }
+
+/* When an iPhone won't start a clip by itself, Safari draws a play button of its own. Ours is enough. */
+video::-webkit-media-controls-start-playback-button{
+  display: none !important;
+  -webkit-appearance: none;
+}

@@ -12,67 +12,67 @@
   ],
   "redirects": [
     {
-      "source": "/library/:year(\\d{4})",
+      "source": "/library/:year(\\d{4}){/}?",
       "destination": "/library/",
       "permanent": false
     },
     {
-      "source": "/library/2015/01",
+      "source": "/library/2015/01{/}?",
       "destination": "/library/#january",
       "permanent": false
     },
     {
-      "source": "/library/2015/02",
+      "source": "/library/2015/02{/}?",
       "destination": "/library/#february",
       "permanent": false
     },
     {
-      "source": "/library/2015/03",
+      "source": "/library/2015/03{/}?",
       "destination": "/library/#march",
       "permanent": false
     },
     {
-      "source": "/library/2015/04",
+      "source": "/library/2015/04{/}?",
       "destination": "/library/#april",
       "permanent": false
     },
     {
-      "source": "/library/2015/05",
+      "source": "/library/2015/05{/}?",
       "destination": "/library/#may",
       "permanent": false
     },
     {
-      "source": "/library/2015/06",
+      "source": "/library/2015/06{/}?",
       "destination": "/library/#june",
       "permanent": false
     },
     {
-      "source": "/library/2015/07",
+      "source": "/library/2015/07{/}?",
       "destination": "/library/#july",
       "permanent": false
     },
     {
-      "source": "/library/2015/08",
+      "source": "/library/2015/08{/}?",
       "destination": "/library/#august",
       "permanent": false
     },
     {
-      "source": "/library/2015/09",
+      "source": "/library/2015/09{/}?",
       "destination": "/library/#september",
       "permanent": false
     },
     {
-      "source": "/library/2015/10",
+      "source": "/library/2015/10{/}?",
       "destination": "/library/#october",
       "permanent": false
     },
     {
-      "source": "/library/2015/11",
+      "source": "/library/2015/11{/}?",
       "destination": "/library/#november",
       "permanent": false
     },
     {
-      "source": "/library/2015/12",
+      "source": "/library/2015/12{/}?",
       "destination": "/library/#december",
       "permanent": false
     }

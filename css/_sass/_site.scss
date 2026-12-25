@@ -525,7 +525,6 @@ header{
 }
 
 .collection__item img{
-	height: auto;
 	background: #343842;
 }
 
@@ -952,6 +951,15 @@ a {
   background: #343842;
 }
 
+.bg-black {
+  background: #333;
+}
+
+.bg-muted {
+  background: #ccc;
+  color: #333;
+}
+
 .bg-light {
   background: #3d4351;
 }
@@ -1083,6 +1091,8 @@ h3, h6 {
 
 .collection__item a{
 	color: inherit;
+	display: block;
+	border-radius: 10px;
 }
 
 
@@ -1132,7 +1142,8 @@ textarea {
 		color: black;
 	}
 
-input[type="checkbox"]{
+input[type="checkbox"],
+input[type="radio"]{
 	width: auto;
 }
 
@@ -1341,11 +1352,12 @@ input[type="submit"],
 	display: flex;
 	flex-direction: column;
 	background: #343842;
-	transition: all .5s ease-out;
+	transition: transform .5s ease-out, visibility 0s;
 }
 
 	.popup--hidden{
 		visibility: hidden;
+		transition-delay: 0s, .5s;
 		transform: translateY(-110%);
 	}
 
@@ -1384,6 +1396,7 @@ input[type="submit"],
 
 .popup__exit{
 	display: block;
+	transition-property: color; /* not visibility, or it can't take the focus as the sheet opens */
 	background: none;
 	color: inherit;
 	line-height: 1;
@@ -1392,6 +1405,11 @@ input[type="submit"],
 	font-size: 2rem;
 	cursor: pointer;
 }
+
+	.popup__exit:not(.button-disabled):hover{
+		background: none;
+		color: #efcd0d;
+	}
 
 	.popup--long .popup__exit{
 		position: fixed;
@@ -1413,6 +1431,7 @@ input[type="submit"],
 /* Media */
 img{
 	max-width: 100%;
+	height: auto;
 }
 
 
@@ -1567,6 +1586,7 @@ img{
 			margin: 0 1em;
 			order: 2;
 		}
+			.preview__header:focus-within span,
 			.preview__header:hover span{
 				opacity: 1;
 			}
@@ -1688,6 +1708,8 @@ img{
 			opacity: .5;
 			transition: opacity .3s ease;
 		}
+			.preview__header:focus-within > *,
+			.preview__artist:focus-within > *,
 			.preview__header:hover > *,
 			.preview__artist:hover > *{
 				opacity: 1;
@@ -1850,6 +1872,8 @@ progress[value]::-moz-progress-bar{
 			z-index: 1;
 		}
 
+		.preview__nav .prev:focus-within,
+		.preview__nav .next:focus-within,
 		.preview__nav .prev:hover,
 		.preview__nav .next:hover{
 			opacity: 1;
@@ -1932,6 +1956,8 @@ progress[value]::-moz-progress-bar{
 	transition: opacity .2s ease;
 }
 
+	.prev a:focus-visible .key__box,
+	.next a:focus-visible .key__box,
 	.prev:hover .key__box,
 	.next:hover .key__box{
 		opacity: 1;
@@ -2051,4 +2077,15 @@ progress[value]::-moz-progress-bar{
 :focus-visible{
 	outline: 3px solid #92a3db;
 	outline-offset: 3px;
+}
+	/* These two run to the very edge of their boxes. */
+	.preview__nav a:focus-visible,
+	.collection__item a:focus-visible{
+		outline-offset: -3px;
+	}
+
+/* A sponsor's name sits level with the reel. */
+.preview__artist .sponsor{
+	padding: 1rem 0;
+	line-height: 1.45;
 }

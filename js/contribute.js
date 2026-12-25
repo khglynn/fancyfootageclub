@@ -7,6 +7,7 @@
 	function show(on){
 		document.body.classList.toggle('noscroll', on);
 		popup.classList.toggle('popup--hidden', !on);
+		document.querySelectorAll('body > main, body > header, body > footer').forEach(function(part){ part.inert = on; });
 		(on ? close : open).focus({ preventScroll: true });
 	}
 	open.addEventListener('click', function(){ show(true); });

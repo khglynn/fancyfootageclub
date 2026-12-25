@@ -38,8 +38,8 @@ Since October 2026 Kevin HG hosts the site, with Andrew's okay:
 - **Site:** a Vercel project serving https://ffc.kevinhg.com and
   https://ffc.trimm.co, built with Vercel's Jekyll preset (Ruby 3.3).
 - **Footage:** a Cloudflare R2 bucket at https://media.ffc.kevinhg.com/,
-  set in `_config.yml` as `dlurl` (zips, `loops/`) and `asseturl` (previews,
-  and posters, `website/`).
+  set in `_config.yml` as `dlurl` (zips, `loops/`) and `asseturl` (previews and posters,
+  `website/`).
 
 Why it moved: the site ran on Andrew's Netlify account, with footage in his
 S3 bucket `fancyfootageclips`. A second bucket, `fancyfootage.club`, held the

@@ -13,7 +13,7 @@
 	// motion shouldn't be handed one, so both get the still and a play key.
 	function start(){
 		var playing = vid.play();
-		if(playing && playing.catch){ playing.catch(function(){ play.hidden = false; }); }
+		if(playing && playing.catch){ playing.catch(function(){ play.hidden = !vid.paused; }); }
 	}
 	function toggle(){ if(vid.paused){ start(); } else { vid.pause(); } }
 
@@ -31,10 +31,17 @@
 	vid.addEventListener('progress', loaded);
 	vid.addEventListener('canplaythrough', loaded);
 
-	// Over the previous and next shelves, the others slide away.
-	document.querySelectorAll('.preview__nav > div').forEach(function(side){
+	// Over the previous and next shelves, the others slide away. Only for a mouse: a tap would leave them gone.
+	if(matchMedia('(hover: hover)').matches){ document.querySelectorAll('.preview__nav > div').forEach(function(side){
 		side.addEventListener('mouseenter', function(){ shelves.forEach(function(s){ s.classList.add('hidden'); }); });
 		side.addEventListener('mouseleave', function(){ shelves.forEach(function(s){ s.classList.remove('hidden'); }); });
+	}); }
+
+	// Back from another page, the browser can hand this one over exactly as it was left.
+	addEventListener('pageshow', function(e){
+		if(!e.persisted){ return; }
+		shelves.forEach(function(s){ s.classList.remove('hidden'); });
+		if(!calm.matches){ start(); }
 	});
 
 	// The keyboard. A key held with Command, Control, Option or Shift belongs to the browser (Command and
@@ -43,7 +50,7 @@
 		if(e.metaKey || e.ctrlKey || e.altKey || e.shiftKey || e.repeat){ return; }
 		var link = { ArrowLeft: '.prev a', ArrowRight: '.next a', ArrowDown: '.preview__download a[download]' }[e.key];
 		if(e.key === ' ' && !e.target.closest('a, button')){ e.preventDefault(); toggle(); }
-		else if(e.key === 'ArrowUp' && wide.matches){ e.preventDefault(); location.href = '/#library'; }
+		else if(e.key === 'ArrowUp' && wide.matches){ e.preventDefault(); location.href = '/library/'; }
 		else if(link && (e.key !== 'ArrowDown' || wide.matches)){
 			link = document.querySelector(link);
 			if(link){ e.preventDefault(); link.click(); }

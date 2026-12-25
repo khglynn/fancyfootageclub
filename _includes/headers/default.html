@@ -4,10 +4,7 @@
     <source src="{{ site.asseturl }}vid/{{ page.loop }}.webm" type="video/webm">
   </video>
 </div>
-<script>
-  // For anyone who asks for less motion, the still.
-  if(matchMedia("(prefers-reduced-motion: reduce)").matches){ document.querySelector(".bgvid video").removeAttribute("autoplay"); }
-</script>
+{% include backdrop.html %}
 
 <header>
 	{% if page.announcement == true %}

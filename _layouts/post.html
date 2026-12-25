@@ -54,7 +54,7 @@ script: viewer
 	</nav><!-- end .preview__nav -->
 	<section class="preview__artist">
 		{% if page.is_ad == true %}
-			<h1>
+			<h1 class="sponsor">
 				{% if page.ad_url %}
 				<a class="artist-name" href="{{ page.ad_url }}" target="_blank" rel="noopener">{{ sponsor.name }}</a>
 				{% else %}

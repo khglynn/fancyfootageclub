@@ -1,4 +1,4 @@
-{%- comment -%} One loop in a grid. post: which one. after: hide it until "Show More Loops" gets there. {%- endcomment -%}
+{%- comment -%} One loop in a grid. post: which one. hidden: true keeps it back until "Show More Loops" gets there. {%- endcomment -%}
 {%- assign post = include.post -%}
 {%- capture filename -%}{{ post.date | date: "%Y-%m-%d" }}-{{ post.loop }}{%- endcapture -%}
 {%- if post.is_ad -%}

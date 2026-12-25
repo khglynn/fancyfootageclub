@@ -14,7 +14,9 @@
 	if(history.state && history.state.shown){ show(history.state.shown); }
 
 	button.addEventListener('click', function(){
+		var first = waiting[0];
 		show(6);
+		first.querySelector('a').focus({ preventScroll: true });
 		history.replaceState({ shown: shown }, '');
 	});
 })();
