@@ -1,9 +1,13 @@
 <div id="bg" class="bgvid">
-  <video id="preview-vid" poster="{{ site.asseturl }}img/{{ page.loop }}-poster.jpg" autoplay muted loop playsinline>
-    <source src="{{ site.asseturl }}vid/{{ page.loop }}.mp4" type="video/mp4"></source>
-    <source src="{{ site.asseturl }}vid/{{ page.loop }}.webm" type="video/webm"></source>
+  <video poster="{{ site.asseturl }}img/{{ page.loop }}-poster.jpg" autoplay muted loop playsinline>
+    <source src="{{ site.asseturl }}vid/{{ page.loop }}.mp4" type="video/mp4">
+    <source src="{{ site.asseturl }}vid/{{ page.loop }}.webm" type="video/webm">
   </video>
 </div>
+<script>
+  // For anyone who asks for less motion, the still.
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){ document.querySelector(".bgvid video").removeAttribute("autoplay"); }
+</script>
 
 <header>
 	{% if page.announcement == true %}
