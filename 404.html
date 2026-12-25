@@ -1,5 +1,5 @@
 ---
-# Front matter only so Liquid fills in site.asseturl. Hosts serve this page at any
+# Hosts serve this page at any
 # unknown path, so every URL in it is root-absolute.
 ---
 <!DOCTYPE html>
@@ -20,11 +20,8 @@
 </head>
 
 <body>
-	{% comment %}Full-screen background loop (css/style.css styles bare video elements). The 404's own clip,
-	     ffc-404.mp4, went with the deleted fancyfootage.club bucket, so this plays the homepage loop.{% endcomment %}
-	<video autoplay muted loop playsinline poster="{{ site.asseturl }}img/home-poster.jpg">
-		<source src="{{ site.asseturl }}vid/home.mp4" type="video/mp4">
-		<source src="{{ site.asseturl }}vid/home.webm" type="video/webm">
+	<video autoplay muted loop playsinline poster="/assets/img/404-poster.jpg">
+		<source src="/assets/vid/404.mp4" type="video/mp4">
 	</video>
 
 	<div class='container'>

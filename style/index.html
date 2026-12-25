@@ -1,16 +1,15 @@
+---
+---
 <!DOCTYPE html>
 <html lang="en">
 	<head>
 		<meta charset="utf-8">
-		<meta name="viewport" content="width=device-width">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
 
 		<title>CSS Style & Brand Guide - Fancy Footage Club</title>
 
-		<link rel="stylesheet" href="../css/normalize.css"/>
-		<link rel="stylesheet" href="../css/style-main.css"/>
-
-		<script src="//use.typekit.net/vzk4zqq.js"></script>
-		<script>try{Typekit.load();}catch(e){}</script>
+		<link rel="stylesheet" href="/css/main.css">
+		{% include typekit.html %}
 	</head>
 	<body>
 	<div class="container">
@@ -108,15 +107,15 @@
 		<div class="example">
 			<p>
 				<button>Default button</button>
-				<button class="btn-disabled">Default disabled button</button>
+				<button class="button-disabled">Default disabled button</button>
 			</p>
 			<p>
-				<button class="btn-secondary">Secondary button</button>
-				<button class="btn-secondary btn-disabled">Secondary button disabled</button>
+				<button class="button-secondary">Secondary button</button>
+				<button class="button-secondary button-disabled">Secondary button disabled</button>
 			</p>
 			<p>
-				<button class="btn-muted">Muted button</button>
-				<button class="btn-muted btn-disabled">Muted button disabled</button>
+				<button class="button-muted">Muted button</button>
+				<button class="button-muted button-disabled">Muted button disabled</button>
 			</p>
 		</div>
 

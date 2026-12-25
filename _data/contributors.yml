@@ -1,62 +1,49 @@
-
+# The artists, by number. A web.archive.org address is an artist's own site as it was in 2015, where the site itself is gone.
 001:
     name: Will Start
-    email: willstart92@msn.com
     url: https://vimeo.com/willstart
 002:
     name: Crew of Expedition 42
-    email: '#'
-    url: http://eol.jsc.nasa.gov/ForFun/CrewEarthObservationsVideos
+    url: https://eol.jsc.nasa.gov/BeyondThePhotography/CrewEarthObservationsVideos/
 003:
     name: Nelson Ramm
-    email: visonicmedia@gmail.com
     url: https://instagram.com/nelsonramm
     instagram: nelsonramm
 004:
     name: Graham Sicalowski
-    email: graham@cloudhousemedia.co
-    url: http://cloudhousemedia.co
 005:
     name: Fancy Footage Club
-    email: ffc@trimm.co
     url: /
     instagram: fancyfootageclub
     twitter: fancyfootage
 006:
     name: Matthew Thompson
-    email: mtodoking@gmail.com
     url: https://www.youtube.com/channel/UC-SDt-87LOx2rtT1dDqxQjw
     instagram: matthomp
     twitter: sonofathom
 007:
     name: Christian Sautter
-    email: thechristiansautter@gmail.com
     url: https://vimeo.com/christiansautter
 008:
     name: Brent Buffington
-    email: brent@brentbuffington.com
     url: http://brentbuffington.com
     instagram: thebuffington
     twitter: thebuffington
 009:
     name: Tina Messina
-    email: caswelltina23@gmail.com
-    url: http://www.tinamessinaproductions.com
+    url: https://web.archive.org/web/20150715065500/http://tinamessinaproductions.com/
     instagram: tina.messina
 010:
     name: Alex Wolf
-    email: alexandrawolf.us@gmail.com
-    url: http://www.alexthewolf.com
+    url: https://web.archive.org/web/20141117120132/http://www.alexthewolf.com/
     instagram: alexwolfdoes
 011:
     name: Paxeros Creative
-    email: hello@paxeroscreative.com
-    url: http://paxeroscreative.com
+    url: https://www.paxeros.co/
     instagram: paxeroscreative
     twitter: paxeroscreative
 012:
     name: Alexia Adana
-    email: hello@alexiaadana.com
     url: http://www.alexiaadana.com
     instagram: alexiaadana
     twitter: alexiaadana
@@ -67,50 +54,41 @@
     twitter: a_nater
 014:
     name: Kevin HG
-    email: ffc@trimm.co
     url: https://kevinhg.com
     instagram: kevhg
     twitter: kevhg_
 015:
     name: Laura Jansen
-    email: ljansen271@gmail.com
     url: http://www.laurajansendp.com
     instagram: laurajansendp
     twitter: laurajansendp
 016:
     name: Myles Kramer
-    email: myleskramer@gmail.com
     url: http://linkedin.com/in/myleskramer
     instagram: MylesKramer
     twitter: MylesKramer
 017:
     name: Unfold
-    email: info@unfold.ws
-    url: http://unfold.ws
+    url: https://web.archive.org/web/20150711223831/http://unfold.ws/
 018:
     name: Chris Whitaker
-    email: whitaphoto@gmail.com
     url: http://www.whitaphoto.com
     instagram: Whitaphoto
     twitter: Whitaphoto
 019:
     name: Audio Stranger
-    email: '#'
     url: https://twitter.com/audiostranger
 020:
     name: Mitch Martinez
-    email: mitch@mitchmartinez.com
     url: http://mitchmartinez.com
     instagram: mitchmartinez_dop
     twitter: cinemitch_dop
 021:
     name: Nico Marks
-    email: nicomarksfilms@gmail.com
-    url: http://www.anmohh.com
+    url: https://web.archive.org/web/20151212000331/http://anmohh.com/
     instagram: nicomarksvisuals 
     twitter: nicomarks
 022:
     name: Ian Watt
-    email: ian@culturecreator.co
-    url: http://www.culturecreator.co
+    url: https://web.archive.org/web/20160208155453/http://culturecreator.co/
     instagram: iangwatt
