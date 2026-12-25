@@ -2044,7 +2044,8 @@ progress[value]::-moz-progress-bar{
 }
 
 .announcement .bottom-curve{
-	height: 1.5em;;
+	height: calc(1.5em + 1px);
+	margin-top: -1px; /* or a hairline of the dark shows between the two */
 }
 
 /* The five little icons (_includes/icon.html) stand where the icon font's letters did. */

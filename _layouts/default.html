@@ -12,6 +12,6 @@
       {% include components/footer-full.html %}
     {% endif %}
 
-    {% if page.script %}<script src="/js/{{ page.script }}.js"></script>{% endif %}
+    {% assign script = page.script | default: layout.script %}{% if script %}<script src="/js/{{ script }}.js"></script>{% endif %}
   </body>
 </html>
