@@ -703,8 +703,9 @@ section .container{
 	overflow: hidden;
 }
 
-.team-member__avatar img{
-	max-width: 100%;
+.team-member__avatar video{
+	width: 100%;
+	height: auto;
 	display: block;
 }
 

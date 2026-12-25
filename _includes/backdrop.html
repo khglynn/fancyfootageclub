@@ -1,12 +1,13 @@
-{% comment %}Straight after a video that plays behind a page. Less motion asked for: the still. Refused (an iPhone in
+{% comment %}Straight after a video that plays by itself: the one behind a page, or the ones `videos` names. Less motion asked for: the still. Refused (an iPhone in
 Low Power Mode): the still. Back from another page: it goes on playing.{% endcomment %}
 <script>
   (function(){
-    var backdrop = document.querySelector('video');
-    if(matchMedia('(prefers-reduced-motion: reduce)').matches){ backdrop.removeAttribute('autoplay'); backdrop.pause(); return; }
-    addEventListener('pageshow', function(){
-      var playing = backdrop.play();
-      if(playing && playing.catch){ playing.catch(function(){}); }
+    document.querySelectorAll('{{ include.videos | default: "video" }}').forEach(function(video){
+      if(matchMedia('(prefers-reduced-motion: reduce)').matches){ video.removeAttribute('autoplay'); video.pause(); return; }
+      addEventListener('pageshow', function(){
+        var playing = video.play();
+        if(playing && playing.catch){ playing.catch(function(){}); }
+      });
     });
   })();
 </script>
