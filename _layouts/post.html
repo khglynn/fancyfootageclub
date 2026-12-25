@@ -17,6 +17,8 @@ script: viewer
 	</header><!-- end .preview__header -->
 	<section class="preview__loop">
 		<video id="preview-vid" aria-label="{% if page.is_ad %}{{ page.title | escape }}{% else %}{{ page.loop | capitalize }}, a loop by {{ contributor.name }}{% endif %}" width="1280" height="720" poster="{{ site.asseturl }}img/{{ filename }}-poster.jpg" autoplay muted loop playsinline>
+			{% comment %}A phone gets the light copy first: often a tenth of the size, and the same to look at. A few loops have none, and the browser moves on to the next.{% endcomment %}
+			<source src="{{ site.asseturl }}vid/{{ clip }}.webm" type="video/webm" media="(max-width: 599px)">
 			<source src="{{ site.asseturl }}vid/{{ clip }}.mp4" type="video/mp4">
 			<source src="{{ site.asseturl }}vid/{{ clip }}.webm" type="video/webm">
 		</video>
